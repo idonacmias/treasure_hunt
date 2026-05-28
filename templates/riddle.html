@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}🦄 Riddle #{{ number }} — Unicorn Riddles!{% endblock %}
+{% block nav_info %}✨ {{ number }} of {{ total }} ✨{% endblock %}
+
+{% block extra_styles %}
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--purple);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: gap 0.2s;
+  }
+  .back-link:hover { gap: 0.7rem; }
+
+  .riddle-meta {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1.2rem;
+  }
+
+  .riddle-card {
+    background: rgba(255,255,255,0.8);
+    border: 3px solid rgba(192,108,221,0.3);
+    border-radius: 24px;
+    padding: 2.5rem 2.5rem 2rem;
+    box-shadow: 0 8px 40px rgba(192,108,221,0.15);
+    position: relative;
+    animation: bounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    overflow: hidden;
+  }
+  @keyframes bounceIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Rainbow corner decoration */
+  .riddle-card::before {
+    content: '🦄';
+    position: absolute;
+    right: 1.5rem;
+    top: 1.2rem;
+    font-size: 3rem;
+    opacity: 0.15;
+    animation: wiggle 4s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(6deg); }
+  }
+
+  .riddle-label {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 1rem;
+  }
+
+  .riddle-text {
+    font-size: clamp(1.1rem, 3vw, 1.45rem);
+    line-height: 1.65;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff6eb4, #c06cdd);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(192,108,221,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .reveal-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 28px rgba(192,108,221,0.5);
+  }
+  .reveal-btn:active { transform: scale(0.97); }
+  .reveal-btn.revealed {
+    background: linear-gradient(135deg, #3dd6c8, #7eb8f7);
+  }
+
+  .answer-box {
+    display: none;
+    margin-top: 1.8rem;
+    padding: 1.4rem 1.8rem;
+    background: linear-gradient(135deg,
+      rgba(255,110,180,0.1),
+      rgba(192,108,221,0.1),
+      rgba(126,184,247,0.1)
+    );
+    border-radius: 16px;
+    border: 2px dashed rgba(192,108,221,0.4);
+    animation: sparkleIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes sparkleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .answer-box.visible { display: block; }
+
+  .answer-label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .answer-text {
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff6eb4, #c06cdd, #7eb8f7);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbowShift 3s linear infinite;
+  }
+  .answer-stars {
+    font-size: 1.4rem;
+    margin-top: 0.5rem;
+    animation: pop 0.5s ease 0.2s both;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(255,255,255,0.7);
+    border: 2px solid rgba(192,108,221,0.3);
+    color: var(--purple);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .nav-link:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.95);
+  }
+  .nav-link.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+{% endblock %}
+
+{% block content %}
+  <a class="back-link" href="/">← All Riddles</a>
+
+  <p class="riddle-meta">✨ Riddle {{ number }} of {{ total }} · {{ riddle_key.replace('_', ' ').title() }} ✨</p>
+
+  <div class="riddle-card">
+    <p class="riddle-label">🌈 Your Riddle:</p>
+    <p class="riddle-text">
+    {%for line in riddle_text.split('\n')%}
+      {{line}}
+      <br>
+    {%endfor%}
+    </p>
+    <button class="reveal-btn" id="revealBtn" onclick="revealAnswer()">
+      <span id="btnIcon">🔮</span>
+      <span id="btnLabel">Reveal the Answer!</span>
+    </button>
+
+    <div class="answer-box" id="answerBox">
+      <p class="answer-label">✨ The Answer is...</p>
+      <p class="answer-text">{{ answer }}</p>
+      <p class="answer-stars">🎉⭐🦄🌈💫🎊</p>
+    </div>
+  </div>
+
+  <script>
+    function revealAnswer() {
+      const box   = document.getElementById('answerBox');
+      const btn   = document.getElementById('revealBtn');
+      const label = document.getElementById('btnLabel');
+      const icon  = document.getElementById('btnIcon');
+      const shown = box.classList.contains('visible');
+
+      if (shown) {
+        box.classList.remove('visible');
+        label.textContent = 'Reveal the Answer!';
+        icon.textContent  = '🔮';
+        btn.classList.remove('revealed');
+      } else {
+        box.classList.add('visible');
+        label.textContent = 'Hide Answer';
+        icon.textContent  = '🙈';
+        btn.classList.add('revealed');
+      }
+    }
+  </script>
+{% endblock %}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}🦄 Unicorn Riddles!{% endblock %}</title>
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:       #ff6eb4;
+      --pink-lt:    #ffb3d9;
+      --purple:     #c06cdd;
+      --purple-lt:  #e2b4f5;
+      --teal:       #3dd6c8;
+      --yellow:     #ffe066;
+      --blue:       #7eb8f7;
+      --white:      #fff9fe;
+      --text:       #3d1a5c;
+      --text-soft:  #7a4fa0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Trebuchet MS', 'Comic Sans MS', Verdana, sans-serif;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(255,110,180,0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 15%, rgba(126,184,247,0.2) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 85%, rgba(61,214,200,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 70%, rgba(192,108,221,0.18) 0%, transparent 45%),
+        linear-gradient(160deg, #fff0fa 0%, #f0eeff 40%, #e8faff 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '✨ 🌈 ⭐ 💫 ✨ 🌟 💜 ✨ 🌈 ⭐';
+      position: fixed;
+      top: 0; left: -100%;
+      width: 300%;
+      font-size: 1.1rem;
+      letter-spacing: 3.5rem;
+      opacity: 0.18;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: floatAcross 28s linear infinite;
+      z-index: 0;
+    }
+    body::after {
+      top: auto; bottom: 0;
+      animation-delay: -14s;
+      animation-duration: 32s;
+      letter-spacing: 4rem;
+    }
+    @keyframes floatAcross {
+      from { transform: translateX(0); }
+      to   { transform: translateX(33.33%); }
+    }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: linear-gradient(90deg,
+        rgba(255,110,180,0.88) 0%,
+        rgba(192,108,221,0.88) 35%,
+        rgba(126,184,247,0.88) 65%,
+        rgba(61,214,200,0.88) 100%
+      );
+      backdrop-filter: blur(6px);
+      border-bottom: 3px solid rgba(255,255,255,0.6);
+      box-shadow: 0 4px 20px rgba(192,108,221,0.25);
+    }
+
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      text-shadow: 0 2px 8px rgba(100,0,150,0.3);
+    }
+
+    .nav-count {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.28);
+      padding: 0.3rem 0.9rem;
+      border-radius: 99px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+    }
+
+    .rainbow-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg,
+        #ff6eb4, #ff9f6b, #ffe066, #6bdc7a, #3dd6c8, #7eb8f7, #c06cdd, #ff6eb4
+      );
+      background-size: 200% 100%;
+      animation: rainbowShift 4s linear infinite;
+      border: none;
+      margin: 2rem 0;
+    }
+    @keyframes rainbowShift {
+      from { background-position: 0% 50%; }
+      to   { background-position: 200% 50%; }
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      background: linear-gradient(90deg,
+        rgba(255,110,180,0.12),
+        rgba(192,108,221,0.12),
+        rgba(126,184,247,0.12)
+      );
+      border-top: 2px solid rgba(192,108,221,0.2);
+    }
+
+    {% block extra_styles %}{% endblock %}
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-brand" href="/">🦄 Riddles!</a>
+    <span class="nav-count">{% block nav_info %}{% endblock %}</span>
+  </nav>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>🌈 Made with magic &amp; sparkles ✨🦄💜</footer>
+</body>
+</html>
